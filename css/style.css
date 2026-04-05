@@ -1,0 +1,37 @@
+:root {
+    --primary: #1a73e8;
+    --primary-hover: #1765cc;
+    --bg: #f8f9fa;
+    --surface: #ffffff;
+    --text: #202124;
+    --text-secondary: #5f6368;
+    --border: #dadce0;
+    --shadow: 0 1px 2px 0 rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
+    --radius: 8px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.5; }
+.app-container { min-height: 100vh; display: flex; flex-direction: column; }
+.navbar { height: 64px; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; position: sticky; top: 0; z-index: 100; }
+.logo { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 1.25rem; color: var(--primary); }
+.btn-primary { background: var(--primary); color: white; padding: 8px 16px; border-radius: var(--radius); display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 500; transition: background 0.2s; }
+.btn-primary:hover { background: var(--primary-hover); }
+.content { max-width: 1200px; margin: 40px auto; width: 100%; padding: 0 24px; }
+.shelf-header { margin-bottom: 32px; }
+.shelf-header h2 { font-size: 2rem; font-weight: 400; }
+.shelf-header p { color: var(--text-secondary); }
+.book-grid { display: grid; grid-template-cols: repeat(auto-fill, minmax(160px, 1fr)); gap: 32px; }
+.book-card { cursor: pointer; transition: transform 0.2s; }
+.book-card:hover { transform: translateY(-4px); }
+.book-cover { aspect-ratio: 2/3; background: #e0e0e0; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.book-info h3 { font-size: 0.9rem; font-weight: 500; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.book-info p { font-size: 0.8rem; color: var(--text-secondary); }
+.empty-state { grid-column: 1 / -1; text-align: center; padding: 80px 0; color: var(--text-secondary); }
+.empty-state i { width: 64px; height: 64px; margin-bottom: 16px; opacity: 0.5; }
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+.modal.hidden { display: none; }
+.modal-content { background: white; width: 90%; height: 90%; border-radius: var(--radius); display: flex; flex-direction: column; }
+.modal-header { padding: 16px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.viewer-container { flex: 1; overflow-y: auto; padding: 24px; background: #525659; }
+.btn-icon { background: none; border: none; cursor: pointer; color: var(--text-secondary); }
